@@ -17,10 +17,9 @@ class ExtractedOrderLine(BaseModel):
     matched_item_code:Optional[str]=None
     item_name:str
     quantity:float=Field(gt=0)
-    width_ft:Optional[float]=Field(defalult=None,gt=0)
+    width_ft:Optional[float]=Field(default=None,gt=0)
     height_ft:Optional[float]=Field(default=None,gt=0)
     notes:str=""
-
 
 class ParsedOrderExtraction(BaseModel):
     customer_name:str="Walk-in Customer"
@@ -54,4 +53,7 @@ class QuoteSummary(BaseModel):
     clarifying_questions:list[str]=Field(defalult_factory=list)
     whatsapp_message_te:str
     pdf_path:Optional[str]=None
+
+
+
 

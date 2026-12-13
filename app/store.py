@@ -283,7 +283,7 @@ class ShopStore:
     def get_material(self,item_code:str)->Optional[MaterialItem]:
         with self._connect() as conn:
             row=conn.execute(
-                "SELECT * FROM material_rates WHERE item_code=?",(item_code)
+                "SELECT * FROM material_rates WHERE item_code=?",(item_code,)
             ).fetchone()
 
         return MaterialItem(**dict(row)) if row else None
@@ -364,4 +364,6 @@ class ShopStore:
                 "SELECT payload_json FROM quotes WHERE quote_id=?",(quote_id)
             ).fetchone()
         return QuoteSummary.model_validate_json(row["payload_json"]) if row else None
+
+    
         
