@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>శ్రీ శ్రీనివాస షాప్ కోపైలట్ | Srinivasa Shop Copilot</title>
+  <style>
+    :root { --bg: #f4f7f8; --card: #ffffff; --primary: #143e4a; --accent: #0f766e; --warn: #b45309; --danger: #b91c1c; --border: #dbe4e8; }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: var(--bg); color: #1e293b; }
+    header { background: var(--primary); color: #fff; padding: 14px 20px; }
+    header h1 { margin: 0; font-size: 1.2rem; }
+    header p { margin: 4px 0 0; font-size: 0.85rem; opacity: 0.9; }
+    .tabs { display: flex; gap: 8px; padding: 12px 20px 0; max-width: 1100px; margin: auto; }
+    .tab-btn { padding: 10px 16px; border: 1px solid var(--border); background: #e2e8f0; border-radius: 8px 8px 0 0; cursor: pointer; font-weight: 600; }
+    .tab-btn.active { background: var(--card); border-bottom-color: var(--card); color: var(--primary); }
+    .container { max-width: 1100px; margin: 0 auto 30px; background: var(--card); padding: 20px; border-radius: 0 8px 8px 8px; border: 1px solid var(--border); }
+    .hidden { display: none; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    @media (max-width: 768px) { .grid-2 { grid-template-columns: 1fr; } }
+    label { display: block; font-size: 0.88rem; font-weight: 600; margin-bottom: 4px; color: #334155; }
+    input, textarea, select { width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.95rem; margin-bottom: 12px; }
+    .btn { background: var(--accent); color: #fff; border: none; padding: 10px 16px; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 0.95rem; }
+    .btn:hover { opacity: 0.92; }
+    .btn-mic { background: #1d4ed8; }
+    .btn-outline { background: #fff; color: var(--primary); border: 1px solid var(--primary); }
+    .badge { display: inline-block; padding: 3px 8px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; }
+    .badge-loc { background: #e0f2fe; color: #0369a1; }
+    .badge-ok { background: #dcfce7; color: #15803d; }
+    .badge-low { background: #fee2e2; color: var(--danger); }
+    .alert { background: #fef3c7; border-left: 4px solid var(--warn); padding: 10px; margin: 10px 0; border-radius: 4px; font-size: 0.9rem; }
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.9rem; }
+    th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; }
+    th { background: #f1f5f9; }
+    .summary-box { background: #f8fafc; border: 1px solid var(--border); padding: 14px; border-radius: 8px; margin-top: 14px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>శ్రీ శ్రీనివాస ప్లైవుడ్, హార్డ్‌వేర్ & ఎలక్ట్రికల్స్ — దొండవరం</h1>
+    <p>Srinivasa Shop Copilot: Bilingual Counter Quote, Shelf Locator & Balance Ledger</p>
+  </header>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="showTab('quoteTab', this)">1. కొత్త కొటేషన్ / Make Quote</button>
+    <button class="tab-btn" onclick="showTab('shelfTab', this)">2. షెల్ఫ్ & ధరలు / Shelf & Rates</button>
+    <button class="tab-btn" onclick="showTab('ledgerTab', this)">3. బాకీ పట్టిక / Balance Ledger</button>
+  </div>
+
+  <div class="container">
+    <!-- TAB 1: MAKE QUOTE -->
+    <div id="quoteTab">
+      <div class="grid-2">
+        <div>
+          <label>కస్టమర్ పేరు / Customer Name</label>
+          <input id="custName" placeholder="ఉదా: రమేష్ గారు / Ramesh Garu" />
+        </div>
+        <div>
+          <label>ఫోన్ నంబర్ / Phone Number</label>
+          <input id="custPhone" placeholder="98480..." />
+        </div>
+      </div>
+
+      <label>ఆర్డర్ వివరాలు (తెలుగు / Tenglish / Simple English)</label>
+      <textarea id="orderText" rows="3" placeholder="ఉదా: 2 teak doors 7x3 ft, 6 brass hinges, 2 boxes screws"></textarea>
+
+      <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+        <div style="width:180px;">
+          <label>అడ్వాన్స్ / Advance Paid (Rs.)</label>
+          <input id="advancePaid" type="number" value="0" min="0" style="margin-bottom:0;" />
+        </div>
+        <button class="btn btn-mic" type="button" onclick="startVoiceInput()">🎤 తెలుగు మైక్ / Voice</button>
+        <button class="btn" type="button" onclick="generateQuote()">కొటేషన్ తయారు చేయి / Generate Quote</button>
+      </div>
+
+      <div id="quoteResult" class="hidden"></div>
+    </div>
+
+    <!-- TAB 2: SHELF & RATE LIST -->
+    <div id="shelfTab" class="hidden">
+      <div class="grid-2">
+        <div>
+          <label>వస్తువు వెతకండి / Quick Search (Item or Shelf)</label>
+          <input id="matSearch" oninput="loadMaterials()" placeholder="ఉదా: screw, bolt, hinge, teak, paint..." />
+        </div>
+        <div style="display:flex; align-items:end; padding-bottom:12px;">
+          <span style="font-size:0.88rem; color:#475569;">Edit rate, stock, or shelf location directly in any row and click Save.</span>
+        </div>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Item (English / తెలుగు)</th>
+            <th>Shelf Location (షెల్ఫ్)</th>
+            <th>Dealer Cost (Rs.)</th>
+            <th>Selling Rate (Rs.)</th>
+            <th>Stock</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="materialsBody"></tbody>
+      </table>
+    </div>
+
+    <!-- TAB 3: BALANCE LEDGER -->
+    <div id="ledgerTab" class="hidden">
+      <button class="btn btn-outline" onclick="loadQuotes()">రిఫ్రెష్ / Refresh Ledger</button>
+      <table>
+        <thead>
+          <tr>
+            <th>Quote ID</th>
+            <th>Customer</th>
+            <th>Total (Rs.)</th>
+            <th>Advance (Rs.)</th>
+            <th>Balance Due (Rs.)</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="quotesBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    function showTab(tabId, btn) {
+      ['quoteTab', 'shelfTab', 'ledgerTab'].forEach(id => document.getElementById(id).classList.add('hidden'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(tabId).classList.remove('hidden');
+      btn.classList.add('active');
+      if (tabId === 'shelfTab') loadMaterials();
+      if (tabId === 'ledgerTab') loadQuotes();
+    }
+
+    function startVoiceInput() {
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRec) { alert('Voice input works in Chrome / Edge browser.'); return; }
+      const rec = new SpeechRec();
+      rec.lang = 'te-IN';
+      rec.onresult = (e) => {
+        const spoken = e.results[0][0].transcript;
+        const box = document.getElementById('orderText');
+        box.value = box.value ? box.value + ', ' + spoken : spoken;
+      };
+      rec.start();
+    }
+
+    async function generateQuote() {
+      const payload = {
+        raw_text: document.getElementById('orderText').value,
+        customer_name: document.getElementById('custName').value || 'Walk-in Customer',
+        customer_phone: document.getElementById('custPhone').value,
+        advance_paid_inr: parseFloat(document.getElementById('advancePaid').value || '0')
+      };
+      const res = await fetch('/generate-quote', {
+        method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(payload)
+      });
+      if (!res.ok) { alert('Please enter order details first.'); return; }
+      const q = await res.json();
+
+      const alertsHtml = q.clarifying_questions.map(msg => `<div class="alert">⚠️ ${msg}</div>`).join('');
+      const rowsHtml = q.lines.map(l => `
+        <tr>
+          <td><strong>${l.item_name}</strong><br><span class="badge badge-loc">📍 ${l.shelf_location}</span></td>
+          <td>${l.dimensions_label}</td>
+          <td>Rs. ${l.unit_rate_inr}</td>
+          <td><strong>Rs. ${l.line_total_inr}</strong></td>
+          <td><span class="badge ${l.in_stock ? 'badge-ok' : 'badge-low'}">${l.stock_available} left</span></td>
+        </tr>
+      `).join('');
+
+      const box = document.getElementById('quoteResult');
+      box.classList.remove('hidden');
+      box.innerHTML = `
+        <div class="summary-box">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <h3 style="margin:0;">Quote ${q.quote_id} — ${q.customer_name}</h3>
+            <div>
+              <a class="btn" href="${q.pdf_path}" target="_blank" style="text-decoration:none;">📄 PDF డౌన్‌లోడ్ / Open PDF</a>
+              <button class="btn btn-outline" onclick="copyWhatsApp()">📋 Copy Telugu WhatsApp</button>
+            </div>
+          </div>
+          ${alertsHtml}
+          <table>
+            <thead><tr><th>Item & Shelf Location</th><th>Size / Qty</th><th>Rate</th><th>Total</th><th>Stock</th></tr></thead>
+            <tbody>${rowsHtml}</tbody>
+          </table>
+          <p style="margin:12px 0 4px;">
+            <strong>Subtotal:</strong> Rs. ${q.subtotal_inr} &nbsp;|&nbsp;
+            <strong>Advance:</strong> Rs. ${q.advance_paid_inr} &nbsp;|&nbsp;
+            <strong style="color:#b91c1c;">Balance Due: Rs. ${q.balance_due_inr}</strong> &nbsp;|&nbsp;
+            <span style="color:#15803d;">(Shop Margin: Rs. ${q.estimated_total_profit_inr})</span>
+          </p>
+          <textarea id="waText" rows="5" readonly>${q.whatsapp_message_te}</textarea>
+        </div>
+      `;
+    }
+
+    function copyWhatsApp() {
+      const ta = document.getElementById('waText');
+      ta.select();
+      navigator.clipboard.writeText(ta.value);
+      alert('Telugu WhatsApp message copied!');
+    }
+
+    async function loadMaterials() {
+      const q = document.getElementById('matSearch').value;
+      const res = await fetch('/materials?search=' + encodeURIComponent(q));
+      const items = await res.json();
+      document.getElementById('materialsBody').innerHTML = items.map(m => `
+        <tr>
+          <td><strong>${m.name_en}</strong><br><small>${m.name_te}</small></td>
+          <td><input id="loc_${m.item_code}" value="${m.shelf_location}" style="margin:0;"></td>
+          <td><input id="dc_${m.item_code}" type="number" value="${m.dealer_cost_inr}" style="margin:0; width:90px;"></td>
+          <td><input id="sr_${m.item_code}" type="number" value="${m.selling_rate_inr}" style="margin:0; width:90px;"></td>
+          <td><input id="st_${m.item_code}" type="number" value="${m.stock_qty}" style="margin:0; width:75px;"></td>
+          <td><button class="btn" onclick='saveMat(${JSON.stringify(m)})'>Save</button></td>
+        </tr>
+      `).join('');
+    }
+
+    async function saveMat(m) {
+      m.shelf_location = document.getElementById('loc_' + m.item_code).value;
+      m.dealer_cost_inr = parseFloat(document.getElementById('dc_' + m.item_code).value);
+      m.selling_rate_inr = parseFloat(document.getElementById('sr_' + m.item_code).value);
+      m.stock_qty = parseInt(document.getElementById('st_' + m.item_code).value, 10);
+      await fetch('/materials', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(m) });
+      alert('Updated ' + m.name_en);
+    }
+
+    async function loadQuotes() {
+      const res = await fetch('/quotes');
+      const quotes = await res.json();
+      document.getElementById('quotesBody').innerHTML = quotes.map(q => `
+        <tr>
+          <td><strong>${q.quote_id}</strong></td>
+          <td>${q.customer_name}<br><small>${q.customer_phone}</small></td>
+          <td>Rs. ${q.subtotal_inr}</td>
+          <td>Rs. ${q.advance_paid_inr}</td>
+          <td><strong style="color:${q.balance_due_inr > 0 ? '#b91c1c' : '#15803d'}">Rs. ${q.balance_due_inr}</strong></td>
+          <td>${q.status}</td>
+          <td>
+            <a href="${q.pdf_path}" target="_blank">PDF</a>
+            ${q.balance_due_inr > 0 ? ` | <button class="btn" style="padding:4px 8px;" onclick="markPaid('${q.quote_id}')">Mark Paid</button>` : ''}
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    async function markPaid(quoteId) {
+      await fetch(`/quotes/${quoteId}/pay`, {
+        method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({mark_paid: true})
+      });
+      loadQuotes();
+    }
+  </script>
+</body>
+</html>

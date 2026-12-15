@@ -50,7 +50,7 @@ class QuoteSummary(BaseModel):
     estimated_total_profit_inr:float
     advance_paid_inr:float=0.0
     balance_due_inr:float
-    clarifying_questions:list[str]=Field(defalult_factory=list)
+    clarifying_questions:list[str]=Field(default_factory=list)
     whatsapp_message_te:str
     pdf_path:Optional[str]=None
 
