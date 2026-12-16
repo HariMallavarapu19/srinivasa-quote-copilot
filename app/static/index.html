@@ -5,40 +5,110 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>శ్రీ శ్రీనివాస షాప్ కోపైలట్ | Srinivasa Shop Copilot</title>
   <style>
-    :root { --bg: #f4f7f8; --card: #ffffff; --primary: #143e4a; --accent: #0f766e; --warn: #b45309; --danger: #b91c1c; --border: #dbe4e8; }
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body { margin: 0; background: var(--bg); color: #1e293b; }
-    header { background: var(--primary); color: #fff; padding: 14px 20px; }
-    header h1 { margin: 0; font-size: 1.2rem; }
-    header p { margin: 4px 0 0; font-size: 0.85rem; opacity: 0.9; }
-    .tabs { display: flex; gap: 8px; padding: 12px 20px 0; max-width: 1100px; margin: auto; }
-    .tab-btn { padding: 10px 16px; border: 1px solid var(--border); background: #e2e8f0; border-radius: 8px 8px 0 0; cursor: pointer; font-weight: 600; }
-    .tab-btn.active { background: var(--card); border-bottom-color: var(--card); color: var(--primary); }
-    .container { max-width: 1100px; margin: 0 auto 30px; background: var(--card); padding: 20px; border-radius: 0 8px 8px 8px; border: 1px solid var(--border); }
+    :root {
+      --bg: #f3ece2;
+      --card: #fffdf9;
+      --wood-dark: #3e2415;
+      --wood-mid: #6b3e26;
+      --wood-warm: #9c5a2e;
+      --brass: #b7791f;
+      --cream-tab: #e6dac8;
+      --border: #d8c7b2;
+      --danger: #b91c1c;
+      --ok: #166534;
+    }
+    * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      background-image: repeating-linear-gradient(
+        0deg,
+        rgba(107, 62, 38, 0.03) 0px,
+        rgba(107, 62, 38, 0.03) 2px,
+        transparent 2px,
+        transparent 10px
+      );
+      color: #2b1a10;
+    }
+    header {
+      background: linear-gradient(135deg, #2d180d 0%, #52301c 55%, #3e2415 100%);
+      color: #fdf8f2;
+      padding: 16px 22px;
+      border-bottom: 4px solid var(--brass);
+      box-shadow: 0 3px 10px rgba(45, 24, 13, 0.25);
+    }
+    header h1 { margin: 0; font-size: 1.25rem; }
+    header p { margin: 4px 0 0; font-size: 0.86rem; color: #eadbc8; }
+    .tabs { display: flex; gap: 8px; padding: 14px 20px 0; max-width: 1200px; margin: auto; flex-wrap: wrap; }
+    .tab-btn {
+      padding: 10px 18px;
+      border: 1px solid var(--border);
+      background: var(--cream-tab);
+      color: var(--wood-dark);
+      border-radius: 8px 8px 0 0;
+      cursor: pointer;
+      font-weight: 700;
+    }
+    .tab-btn.active {
+      background: var(--card);
+      border-bottom-color: var(--card);
+      color: var(--wood-mid);
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto 32px;
+      background: var(--card);
+      padding: 22px;
+      border-radius: 0 10px 10px 10px;
+      border: 1px solid var(--border);
+      box-shadow: 0 6px 18px rgba(62, 36, 21, 0.08);
+    }
     .hidden { display: none; }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-    @media (max-width: 768px) { .grid-2 { grid-template-columns: 1fr; } }
-    label { display: block; font-size: 0.88rem; font-weight: 600; margin-bottom: 4px; color: #334155; }
-    input, textarea, select { width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.95rem; margin-bottom: 12px; }
-    .btn { background: var(--accent); color: #fff; border: none; padding: 10px 16px; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 0.95rem; }
-    .btn:hover { opacity: 0.92; }
-    .btn-mic { background: #1d4ed8; }
-    .btn-outline { background: #fff; color: var(--primary); border: 1px solid var(--primary); }
-    .badge { display: inline-block; padding: 3px 8px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; }
-    .badge-loc { background: #e0f2fe; color: #0369a1; }
-    .badge-ok { background: #dcfce7; color: #15803d; }
+    .grid-add { display: grid; grid-template-columns: 1.3fr 1.3fr 1fr 1.2fr 0.8fr 0.8fr 0.7fr auto; gap: 8px; align-items: end; }
+    @media (max-width: 920px) { .grid-2, .grid-add { grid-template-columns: 1fr; } }
+    label { display: block; font-size: 0.85rem; font-weight: 700; margin-bottom: 4px; color: var(--wood-dark); }
+    input, textarea, select {
+      width: 100%;
+      padding: 9px 10px;
+      border: 1px solid #cbb59b;
+      background: #fffcf7;
+      border-radius: 6px;
+      font-size: 0.92rem;
+      margin-bottom: 10px;
+      color: #2b1a10;
+    }
+    .btn {
+      background: linear-gradient(180deg, var(--wood-warm) 0%, var(--wood-mid) 100%);
+      color: #fff;
+      border: 1px solid #4e2b18;
+      padding: 9px 14px;
+      border-radius: 6px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.88rem;
+    }
+    .btn:hover { filter: brightness(1.07); }
+    .btn-mic { background: linear-gradient(180deg, #b7791f 0%, #925e14 100%); border-color: #74490d; }
+    .btn-outline { background: #fffaf2; color: var(--wood-dark); border: 1px solid var(--wood-warm); }
+    .btn-green { background: #166534; border-color: #14532d; }
+    .btn-red { background: #b91c1c; border-color: #991b1b; }
+    .badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 0.76rem; font-weight: 700; }
+    .badge-loc { background: #fef3c7; color: #92400e; border: 1px solid #f59e0b; }
+    .badge-custom { background: #e0e7ff; color: #3730a3; }
+    .badge-ok { background: #dcfce7; color: var(--ok); }
     .badge-low { background: #fee2e2; color: var(--danger); }
-    .alert { background: #fef3c7; border-left: 4px solid var(--warn); padding: 10px; margin: 10px 0; border-radius: 4px; font-size: 0.9rem; }
+    .alert { background: #fef3c7; border-left: 4px solid var(--brass); padding: 10px; margin: 10px 0; border-radius: 4px; font-size: 0.9rem; }
     table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.9rem; }
-    th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; }
-    th { background: #f1f5f9; }
-    .summary-box { background: #f8fafc; border: 1px solid var(--border); padding: 14px; border-radius: 8px; margin-top: 14px; }
+    th, td { border: 1px solid var(--border); padding: 8px 9px; text-align: left; vertical-align: middle; }
+    th { background: #efe4d4; color: var(--wood-dark); }
+    .summary-box, .add-box { background: #faf4eb; border: 1px solid var(--border); padding: 14px; border-radius: 8px; margin-top: 14px; }
   </style>
 </head>
 <body>
   <header>
-    <h1>శ్రీ శ్రీనివాస ప్లైవుడ్, హార్డ్‌వేర్ & ఎలక్ట్రికల్స్ — దొండవరం</h1>
-    <p>Srinivasa Shop Copilot: Bilingual Counter Quote, Shelf Locator & Balance Ledger</p>
+    <h1>🪵 శ్రీ శ్రీనివాస ప్లైవుడ్, హార్డ్‌వేర్ & ఎలక్ట్రికల్స్ — దొండవరం</h1>
+    <p>Srinivasa Shop Copilot • Self-Service Bilingual Quote, Shelf Locator & Balance Ledger</p>
   </header>
 
   <div class="tabs">
@@ -61,41 +131,80 @@
         </div>
       </div>
 
-      <label>ఆర్డర్ వివరాలు (తెలుగు / Tenglish / Simple English)</label>
-      <textarea id="orderText" rows="3" placeholder="ఉదా: 2 teak doors 7x3 ft, 6 brass hinges, 2 boxes screws"></textarea>
+      <label>ఆర్డర్ వివరాలు (తెలుగు / Tenglish / English — ఉదా: 1.5 inch screws-10, special brass handle-2 @ 450)</label>
+      <textarea id="orderText" rows="3" placeholder="ప్రతి వస్తువుకు కామా లేదా కొత్త లైన్ ఇవ్వండి..."></textarea>
 
       <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
-        <div style="width:180px;">
+        <div style="width:185px;">
           <label>అడ్వాన్స్ / Advance Paid (Rs.)</label>
           <input id="advancePaid" type="number" value="0" min="0" style="margin-bottom:0;" />
         </div>
         <button class="btn btn-mic" type="button" onclick="startVoiceInput()">🎤 తెలుగు మైక్ / Voice</button>
-        <button class="btn" type="button" onclick="generateQuote()">కొటేషన్ తయారు చేయి / Generate Quote</button>
+        <button class="btn" type="button" onclick="generateQuote()">🪚 కొటేషన్ తయారు చేయి / Generate Quote</button>
       </div>
 
       <div id="quoteResult" class="hidden"></div>
     </div>
 
-    <!-- TAB 2: SHELF & RATE LIST -->
+    <!-- TAB 2: SELF-SERVICE SHELF & RATE MANAGER -->
     <div id="shelfTab" class="hidden">
+      <div class="add-box" style="margin-top:0; margin-bottom:14px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+          <strong style="color:var(--wood-dark);">+ కొత్త వస్తువు చేర్చండి / Add New Shop Item</strong>
+          <div>
+            <button class="btn btn-outline" type="button" onclick="toggleBulkBox()">📥 Bulk CSV Import</button>
+            <button class="btn btn-outline" type="button" onclick="loadDemoSample()">Load 3 Sample Items</button>
+          </div>
+        </div>
+        <div class="grid-add">
+          <div><label>English Name</label><input id="newEn" placeholder="e.g. 4-inch Tower Bolt" style="margin:0;"></div>
+          <div><label>తెలుగు పేరు</label><input id="newTe" placeholder="ఉదా: 4 అంగుళాల బోల్ట్" style="margin:0;"></div>
+          <div>
+            <label>Category & Unit</label>
+            <select id="newCatUnit" style="margin:0;">
+              <option value="fasteners|piece">Fasteners (piece)</option>
+              <option value="fasteners|box">Fasteners (box)</option>
+              <option value="fasteners|kg">Fasteners (kg)</option>
+              <option value="hardware|piece">Hardware (piece)</option>
+              <option value="plywood|sheet">Plywood (sheet)</option>
+              <option value="doors_windows|sq_ft">Doors/Windows (sq_ft)</option>
+              <option value="electricals|meter">Electricals (meter)</option>
+              <option value="paint|liter">Paint (liter)</option>
+              <option value="other|piece">Other (piece)</option>
+            </select>
+          </div>
+          <div><label>Shelf Location</label><input id="newLoc" placeholder="Rack B - Bin 3" style="margin:0;"></div>
+          <div><label>Dealer Rs.</label><input id="newDc" type="number" placeholder="60" style="margin:0;"></div>
+          <div><label>Selling Rs.</label><input id="newSr" type="number" placeholder="85" style="margin:0;"></div>
+          <div><label>Stock</label><input id="newSt" type="number" placeholder="20" style="margin:0;"></div>
+          <button class="btn" type="button" onclick="addNewMaterial()">+ Add</button>
+        </div>
+
+        <div id="bulkBox" class="hidden" style="margin-top:12px; border-top:1px dashed var(--border); padding-top:10px;">
+          <label>Paste CSV Lines: <code>English Name, Telugu Name, unit, Shelf Location, Dealer Cost, Selling Rate, Stock</code></label>
+          <textarea id="bulkCsvText" rows="3" placeholder="2-inch Wire Nails, 2 అంగుళాల మేకులు, kg, Floor Bin 1, 78, 100, 40&#10;5-inch Brass Hinge, 5 అంగుళాల ఇత్తడి కీలు, piece, Almirah 1 - Shelf 2, 135, 180, 25"></textarea>
+          <button class="btn btn-green" type="button" onclick="importBulkCsv()">Import All Lines</button>
+        </div>
+      </div>
+
       <div class="grid-2">
         <div>
           <label>వస్తువు వెతకండి / Quick Search (Item or Shelf)</label>
-          <input id="matSearch" oninput="loadMaterials()" placeholder="ఉదా: screw, bolt, hinge, teak, paint..." />
+          <input id="matSearch" oninput="loadMaterials()" placeholder="ఉదా: screw, bolt, nail, hinge, teak..." />
         </div>
         <div style="display:flex; align-items:end; padding-bottom:12px;">
-          <span style="font-size:0.88rem; color:#475569;">Edit rate, stock, or shelf location directly in any row and click Save.</span>
+          <span style="font-size:0.86rem; color:#5c3d28;">Your shop database starts empty so you control every item, shelf, and price.</span>
         </div>
       </div>
       <table>
         <thead>
           <tr>
-            <th>Item (English / తెలుగు)</th>
+            <th>Item Name (English & తెలుగు)</th>
             <th>Shelf Location (షెల్ఫ్)</th>
-            <th>Dealer Cost (Rs.)</th>
-            <th>Selling Rate (Rs.)</th>
+            <th>Dealer (Rs.)</th>
+            <th>Selling (Rs.)</th>
             <th>Stock</th>
-            <th>Action</th>
+            <th>Actions</th>
           </tr>
         </thead>
         <tbody id="materialsBody"></tbody>
@@ -111,10 +220,10 @@
             <th>Quote ID</th>
             <th>Customer</th>
             <th>Total (Rs.)</th>
-            <th>Advance (Rs.)</th>
+            <th>Paid (Rs.)</th>
             <th>Balance Due (Rs.)</th>
             <th>Status</th>
-            <th>Actions</th>
+            <th>Update Payment & PDF</th>
           </tr>
         </thead>
         <tbody id="quotesBody"></tbody>
@@ -123,6 +232,8 @@
   </div>
 
   <script>
+    let activeQuote = null;
+
     function showTab(tabId, btn) {
       ['quoteTab', 'shelfTab', 'ledgerTab'].forEach(id => document.getElementById(id).classList.add('hidden'));
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
@@ -130,6 +241,10 @@
       btn.classList.add('active');
       if (tabId === 'shelfTab') loadMaterials();
       if (tabId === 'ledgerTab') loadQuotes();
+    }
+
+    function toggleBulkBox() {
+      document.getElementById('bulkBox').classList.toggle('hidden');
     }
 
     function startVoiceInput() {
@@ -156,16 +271,26 @@
         method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(payload)
       });
       if (!res.ok) { alert('Please enter order details first.'); return; }
-      const q = await res.json();
+      activeQuote = await res.json();
+      renderEditableQuote();
+    }
 
+    function renderEditableQuote() {
+      const q = activeQuote;
       const alertsHtml = q.clarifying_questions.map(msg => `<div class="alert">⚠️ ${msg}</div>`).join('');
-      const rowsHtml = q.lines.map(l => `
+      const rowsHtml = q.lines.map((l, idx) => `
         <tr>
-          <td><strong>${l.item_name}</strong><br><span class="badge badge-loc">📍 ${l.shelf_location}</span></td>
-          <td>${l.dimensions_label}</td>
-          <td>Rs. ${l.unit_rate_inr}</td>
+          <td>
+            <input id="qname_${idx}" value="${l.item_name}" style="margin:0 0 4px 0; font-weight:600;">
+            ${l.is_custom ? '<span class="badge badge-custom">Unlisted / Custom</span>' : '<span class="badge badge-ok">In Catalog</span>'}
+          </td>
+          <td><input id="qshelf_${idx}" value="${l.shelf_location}" style="margin:0;"></td>
+          <td><input id="qqty_${idx}" type="number" step="0.5" value="${l.quantity}" style="margin:0; width:75px;"></td>
+          <td><input id="qrate_${idx}" type="number" step="1" value="${l.unit_rate_inr}" style="margin:0; width:90px;"></td>
           <td><strong>Rs. ${l.line_total_inr}</strong></td>
-          <td><span class="badge ${l.in_stock ? 'badge-ok' : 'badge-low'}">${l.stock_available} left</span></td>
+          <td>
+            ${l.is_custom ? `<button class="btn btn-outline" style="padding:4px 8px; font-size:0.78rem;" onclick="saveLineToCatalog(${idx})">+ Save to Shop</button>` : `<span class="badge badge-loc">${l.stock_available} in stock</span>`}
+          </td>
         </tr>
       `).join('');
 
@@ -175,25 +300,91 @@
         <div class="summary-box">
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
             <h3 style="margin:0;">Quote ${q.quote_id} — ${q.customer_name}</h3>
-            <div>
-              <a class="btn" href="${q.pdf_path}" target="_blank" style="text-decoration:none;">📄 PDF డౌన్‌లోడ్ / Open PDF</a>
-              <button class="btn btn-outline" onclick="copyWhatsApp()">📋 Copy Telugu WhatsApp</button>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="btn btn-outline" type="button" onclick="addManualQuoteRow()">+ Add Row</button>
+              <button class="btn btn-green" type="button" onclick="saveEditedQuote()">💾 Save & Update PDF</button>
+              <a class="btn" href="${q.pdf_path}" target="_blank" style="text-decoration:none;">📄 Open PDF</a>
+              <button class="btn btn-outline" type="button" onclick="copyWhatsApp()">📋 Copy Telugu WhatsApp</button>
             </div>
           </div>
           ${alertsHtml}
           <table>
-            <thead><tr><th>Item & Shelf Location</th><th>Size / Qty</th><th>Rate</th><th>Total</th><th>Stock</th></tr></thead>
+            <thead><tr><th>Item Name (Editable)</th><th>Shelf Location</th><th>Qty</th><th>Rate (Rs.)</th><th>Total</th><th>Catalog Action</th></tr></thead>
             <tbody>${rowsHtml}</tbody>
           </table>
           <p style="margin:12px 0 4px;">
             <strong>Subtotal:</strong> Rs. ${q.subtotal_inr} &nbsp;|&nbsp;
             <strong>Advance:</strong> Rs. ${q.advance_paid_inr} &nbsp;|&nbsp;
             <strong style="color:#b91c1c;">Balance Due: Rs. ${q.balance_due_inr}</strong> &nbsp;|&nbsp;
-            <span style="color:#15803d;">(Shop Margin: Rs. ${q.estimated_total_profit_inr})</span>
+            <span style="color:#166534;">(Shop Margin: Rs. ${q.estimated_total_profit_inr})</span>
           </p>
           <textarea id="waText" rows="5" readonly>${q.whatsapp_message_te}</textarea>
         </div>
       `;
+    }
+
+    function addManualQuoteRow() {
+      activeQuote.lines.push({
+        item_code: null,
+        item_name: "Custom Item",
+        shelf_location: "Unassigned",
+        dimensions_label: "1 piece",
+        quantity: 1,
+        unit: "piece",
+        unit_rate_inr: 0,
+        dealer_cost_inr: 0,
+        line_total_inr: 0,
+        estimated_profit_inr: 0,
+        stock_available: 0,
+        in_stock: true,
+        is_custom: true
+      });
+      renderEditableQuote();
+    }
+
+    async function saveEditedQuote() {
+      activeQuote.lines = activeQuote.lines.map((l, idx) => ({
+        ...l,
+        item_name: document.getElementById('qname_' + idx).value.trim() || l.item_name,
+        shelf_location: document.getElementById('qshelf_' + idx).value.trim() || l.shelf_location,
+        quantity: parseFloat(document.getElementById('qqty_' + idx).value || '1'),
+        unit_rate_inr: parseFloat(document.getElementById('qrate_' + idx).value || '0')
+      }));
+      const res = await fetch(`/quotes/${activeQuote.quote_id}`, {
+        method: 'PUT',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({
+          customer_name: document.getElementById('custName').value || activeQuote.customer_name,
+          customer_phone: document.getElementById('custPhone').value || activeQuote.customer_phone,
+          advance_paid_inr: parseFloat(document.getElementById('advancePaid').value || '0'),
+          lines: activeQuote.lines
+        })
+      });
+      activeQuote = await res.json();
+      renderEditableQuote();
+      alert('Quote & PDF updated!');
+    }
+
+    async function saveLineToCatalog(idx) {
+      const name = document.getElementById('qname_' + idx).value.trim();
+      const shelf = document.getElementById('qshelf_' + idx).value.trim() || 'Main Rack';
+      const rate = parseFloat(document.getElementById('qrate_' + idx).value || '0');
+      const newItem = {
+        item_code: 'CST-' + Math.random().toString(36).substring(2, 7).toUpperCase(),
+        name_en: name,
+        name_te: name,
+        category: 'other',
+        unit: 'piece',
+        shelf_location: shelf,
+        dealer_cost_inr: 0,
+        selling_rate_inr: rate,
+        stock_qty: 10
+      };
+      await fetch('/materials', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(newItem) });
+      activeQuote.lines[idx].is_custom = false;
+      activeQuote.lines[idx].item_code = newItem.item_code;
+      renderEditableQuote();
+      alert('Saved "' + name + '" to your shop catalog!');
     }
 
     function copyWhatsApp() {
@@ -207,25 +398,90 @@
       const q = document.getElementById('matSearch').value;
       const res = await fetch('/materials?search=' + encodeURIComponent(q));
       const items = await res.json();
+      if (items.length === 0) {
+        document.getElementById('materialsBody').innerHTML = `<tr><td colspan="6" style="text-align:center; padding:18px;">No items in catalog yet. Add your shop items above or click "Load 3 Sample Items" to test.</td></tr>`;
+        return;
+      }
       document.getElementById('materialsBody').innerHTML = items.map(m => `
         <tr>
-          <td><strong>${m.name_en}</strong><br><small>${m.name_te}</small></td>
+          <td>
+            <input id="en_${m.item_code}" value="${m.name_en}" style="margin:0 0 4px 0; font-weight:600;">
+            <input id="te_${m.item_code}" value="${m.name_te}" style="margin:0; font-size:0.84rem;">
+          </td>
           <td><input id="loc_${m.item_code}" value="${m.shelf_location}" style="margin:0;"></td>
-          <td><input id="dc_${m.item_code}" type="number" value="${m.dealer_cost_inr}" style="margin:0; width:90px;"></td>
-          <td><input id="sr_${m.item_code}" type="number" value="${m.selling_rate_inr}" style="margin:0; width:90px;"></td>
-          <td><input id="st_${m.item_code}" type="number" value="${m.stock_qty}" style="margin:0; width:75px;"></td>
-          <td><button class="btn" onclick='saveMat(${JSON.stringify(m)})'>Save</button></td>
+          <td><input id="dc_${m.item_code}" type="number" value="${m.dealer_cost_inr}" style="margin:0; width:85px;"></td>
+          <td><input id="sr_${m.item_code}" type="number" value="${m.selling_rate_inr}" style="margin:0; width:85px;"></td>
+          <td><input id="st_${m.item_code}" type="number" value="${m.stock_qty}" style="margin:0; width:70px;"></td>
+          <td>
+            <div style="display:flex; gap:5px;">
+              <button class="btn" onclick='saveMat(${JSON.stringify(m)})'>Save</button>
+              <button class="btn btn-red" onclick="deleteMat('${m.item_code}')">X</button>
+            </div>
+          </td>
         </tr>
       `).join('');
     }
 
     async function saveMat(m) {
-      m.shelf_location = document.getElementById('loc_' + m.item_code).value;
+      m.name_en = document.getElementById('en_' + m.item_code).value.trim();
+      m.name_te = document.getElementById('te_' + m.item_code).value.trim();
+      m.shelf_location = document.getElementById('loc_' + m.item_code).value.trim();
       m.dealer_cost_inr = parseFloat(document.getElementById('dc_' + m.item_code).value);
       m.selling_rate_inr = parseFloat(document.getElementById('sr_' + m.item_code).value);
       m.stock_qty = parseInt(document.getElementById('st_' + m.item_code).value, 10);
       await fetch('/materials', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(m) });
-      alert('Updated ' + m.name_en);
+      alert('Saved: ' + m.name_en);
+    }
+
+    async function deleteMat(code) {
+      await fetch('/materials/' + encodeURIComponent(code), { method: 'DELETE' });
+      loadMaterials();
+    }
+
+    async function loadDemoSample() {
+      await fetch('/materials/seed-demo', { method: 'POST' });
+      loadMaterials();
+    }
+
+    async function addNewMaterial() {
+      const [category, unit] = document.getElementById('newCatUnit').value.split('|');
+      const nameEn = document.getElementById('newEn').value.trim();
+      if (!nameEn) { alert('Enter English item name'); return; }
+      const item = {
+        item_code: 'ITM-' + Math.random().toString(36).substring(2, 7).toUpperCase(),
+        name_en: nameEn,
+        name_te: document.getElementById('newTe').value.trim() || nameEn,
+        category,
+        unit,
+        shelf_location: document.getElementById('newLoc').value.trim() || 'Main Rack',
+        dealer_cost_inr: parseFloat(document.getElementById('newDc').value || '0'),
+        selling_rate_inr: parseFloat(document.getElementById('newSr').value || '0'),
+        stock_qty: parseInt(document.getElementById('newSt').value || '0', 10)
+      };
+      await fetch('/materials', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(item) });
+      ['newEn', 'newTe', 'newLoc', 'newDc', 'newSr', 'newSt'].forEach(id => document.getElementById(id).value = '');
+      loadMaterials();
+    }
+
+    async function importBulkCsv() {
+      const raw = document.getElementById('bulkCsvText').value.trim();
+      if (!raw) return;
+      const items = raw.split('\n').map(line => line.split(',').map(s => s.trim())).filter(cols => cols[0]).map(cols => ({
+        item_code: 'BLK-' + Math.random().toString(36).substring(2, 7).toUpperCase(),
+        name_en: cols[0],
+        name_te: cols[1] || cols[0],
+        category: 'other',
+        unit: ['sq_ft', 'sheet', 'piece', 'box', 'pack', 'kg', 'liter', 'meter'].includes(cols[2]) ? cols[2] : 'piece',
+        shelf_location: cols[3] || 'Main Rack',
+        dealer_cost_inr: parseFloat(cols[4] || '0'),
+        selling_rate_inr: parseFloat(cols[5] || '0'),
+        stock_qty: parseInt(cols[6] || '0', 10)
+      }));
+      await fetch('/materials/bulk', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(items) });
+      document.getElementById('bulkCsvText').value = '';
+      toggleBulkBox();
+      loadMaterials();
+      alert('Imported ' + items.length + ' items!');
     }
 
     async function loadQuotes() {
@@ -237,14 +493,29 @@
           <td>${q.customer_name}<br><small>${q.customer_phone}</small></td>
           <td>Rs. ${q.subtotal_inr}</td>
           <td>Rs. ${q.advance_paid_inr}</td>
-          <td><strong style="color:${q.balance_due_inr > 0 ? '#b91c1c' : '#15803d'}">Rs. ${q.balance_due_inr}</strong></td>
+          <td><strong style="color:${q.balance_due_inr > 0 ? '#b91c1c' : '#166534'}">Rs. ${q.balance_due_inr}</strong></td>
           <td>${q.status}</td>
           <td>
-            <a href="${q.pdf_path}" target="_blank">PDF</a>
-            ${q.balance_due_inr > 0 ? ` | <button class="btn" style="padding:4px 8px;" onclick="markPaid('${q.quote_id}')">Mark Paid</button>` : ''}
+            <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+              <a href="${q.pdf_path}" target="_blank" style="font-weight:700; color:var(--wood-mid);">PDF</a>
+              ${q.balance_due_inr > 0 ? `
+                <input id="pay_${q.quote_id}" type="number" placeholder="Rs." min="1" max="${q.balance_due_inr}" style="width:75px; margin:0; padding:5px;">
+                <button class="btn" style="padding:5px 9px;" onclick="addPartialPayment('${q.quote_id}')">+ Pay</button>
+                <button class="btn btn-green" style="padding:5px 9px;" onclick="markPaid('${q.quote_id}')">Full Paid</button>
+              ` : '<span class="badge badge-ok">Settled</span>'}
+            </div>
           </td>
         </tr>
       `).join('');
+    }
+
+    async function addPartialPayment(quoteId) {
+      const amt = parseFloat(document.getElementById('pay_' + quoteId).value || '0');
+      if (amt <= 0) { alert('Enter amount paid by customer.'); return; }
+      await fetch(`/quotes/${quoteId}/pay`, {
+        method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({additional_payment_inr: amt, mark_paid: false})
+      });
+      loadQuotes();
     }
 
     async function markPaid(quoteId) {
